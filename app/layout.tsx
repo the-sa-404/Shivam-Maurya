@@ -5,6 +5,7 @@ import CursorGlow from "./components/CursorGlow";
 import "./globals.css";
 import SmoothScrollProvider from "./components/SmoothScrollProvider";
 import ScrollProgressBar from "./components/ScrollProgressBar";
+import WelcomeScreen from "./components/WelcomeScreen";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,15 +27,18 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en">
       <body className="relative min-h-screen bg-(--bg) text-white antialiased selection:bg-white/20">
-      <SmoothScrollProvider>
-        {/* Background Adaptive Cursor Glow */}
-        <CursorGlow />
+        <WelcomeScreen>
+          <SmoothScrollProvider>
+            {/* Background Adaptive Cursor Glow */}
+            <CursorGlow />
 
-        {/* Main App Content */}
-        <main className="relative z-10">
-          <ScrollProgressBar/>
-          {children}</main>
-        </SmoothScrollProvider>
+            {/* Main App Content */}
+            <main className="relative z-10">
+              <ScrollProgressBar/>
+              {children}
+            </main>
+          </SmoothScrollProvider>
+        </WelcomeScreen>
       </body>
     </html>
   );
