@@ -66,7 +66,7 @@ export default function Footer() {
         {/* Bottom Row: Copyright & Socials */}
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-xs text-neutral-500">
-            &copy; {new Date().getFullYear()} Shivam Maurya. All rights reserved.
+            &copy; 2026 Shivam Maurya. All rights reserved.
           </p>
 
           <div className="flex items-center gap-5">
