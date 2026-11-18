@@ -12,8 +12,8 @@ import {
 const navItems = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
-  { name: "Services", href: "#services" },
   { name: "Works", href: "#works" },
+  { name: "Services", href: "#services" },
 ];
 
 export default function Navbar() {

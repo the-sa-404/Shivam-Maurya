@@ -20,7 +20,7 @@ const PROJECTS_DATA: ProjectItem[] = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="works" className="mx-auto max-w-6xl px-6 py-24">
       {/* Section Header */}
       <div className="mb-12">
         <p className="font-mono text-xs uppercase tracking-widest text-neutral-400">
