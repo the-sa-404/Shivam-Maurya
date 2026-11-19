@@ -41,7 +41,7 @@ export default function Hero() {
         {/* Action Links */}
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
-            href="#projects"
+            href="#works"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 font-mono text-xs font-semibold text-black transition-transform duration-200 hover:scale-[1.02] hover:bg-neutral-200"
           >
             <span>View Work</span>

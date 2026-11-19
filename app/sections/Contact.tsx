@@ -13,11 +13,13 @@ import {
 } from "lucide-react";
 
 const CONTACT_INFO = {
-  email: "your.email@gmail.com", // Apna email yahan update karein
+  email: "sm21082007@gmail.com", // Apna email yahan update karein
   location: "Uttar Pradesh, India (Remote Available)",
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/sm21082007/" },
-    { name: "GitHub", url: "https://github.com/yourusername" },
+    { name: "GitHub", url: "https://github.com/the-sa-404" },
+    { name: "X", url: "https://x.com/the_sa_404" },
+    { name: "Instagram", url: "https://www.instagram.com/the_sa_404/" },
   ],
 };
 

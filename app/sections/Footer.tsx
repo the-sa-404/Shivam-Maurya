@@ -12,7 +12,9 @@ const NAV_LINKS = [
 
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sm21082007/" },
-  { label: "GitHub", href: "https://github.com/yourusername" },
+  { label: "GitHub", href: "https://github.com/the-sa-404" },
+  { label: "X", href: "https://x.com/the_sa_404" },
+  { label: "Instagram", href: "https://www.instagram.com/the_sa_404/" },
 ];
 
 export default function Footer() {
