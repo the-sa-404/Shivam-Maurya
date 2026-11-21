@@ -73,7 +73,7 @@ export default function WelcomeScreen({
                 onAnimationComplete={() => setTextRevealed(true)}
                 className="font-sans text-3xl md:text-5xl font-medium tracking-tight"
               >
-                Hi, namaste
+                Hi, namaste 🙏
               </motion.h1>
             </div>
           </motion.div>

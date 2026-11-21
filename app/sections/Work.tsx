@@ -4,16 +4,16 @@ const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "the-summaries",
     title: "The Summaries Dashboard",
-    image: "/projects/summaries.png", // public/projects/ folder mein image rakhein
-    liveUrl: "https://your-project-link.vercel.app",
-    tag: "Next.js • Full Stack",
+    image: "/projects/the_sum.png", // public/projects/ folder mein image rakhein
+    liveUrl: "https://the-summaries.vercel.app",
+    tag: "MERN Stack",
   },
   {
-    id: "birthday-greeting-app",
-    title: "Tokenized Birthday Wishes",
-    image: "/projects/wishes.png",
-    liveUrl: "https://your-wishes-app.vercel.app",
-    tag: "Supabase • Mux",
+    id: "prsonal-portfolio",
+    title: "Portfolio Website",
+    image: "/projects/the_port.png",
+    liveUrl: "https://the-shivam-maurya.vercel.app",
+    tag: "Next JS • Motion",
   },
   // Future mein naya project add karne ke liye bas yahan ek object paste karein
 ];
