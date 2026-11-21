@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Icon from "../../public/coding.png";
+import Icon from "../../public/shivam.png";
 import { Download, ArrowDownRight } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -16,7 +16,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="flex w-full flex-col items-start lg:w-[55%]"
+        className="flex w-full flex-col items-start lg:w-[55%] "
       >
         {/* Live Status Badge */}
         <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-neutral-300">
@@ -64,14 +64,14 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="flex w-full items-center justify-center lg:w-[45%]"
+        className="flex w-full items-center justify-center lg:w-[45%]" // change here
       >
         <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px]">
           <Image
             src={Icon}
             alt="Shivam Maurya Developer Illustration"
             priority
-            className="h-auto w-full object-contain drop-shadow-[0_0_35px_rgba(255,255,255,0.06)]"
+            className="h-auto w-full object-contain drop-shadow-[0_0_35px_rgba(255,255,255,0.06)] border border-white/15 bg-white/3 transition-colors duration-200 hover:border-white/40 rounded-2xl"
           />
         </div>
       </motion.div>
