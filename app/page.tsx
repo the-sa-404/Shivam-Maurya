@@ -5,6 +5,7 @@ import Work from './sections/Work';
 import Services from './sections/Services';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
+import {Analytics} from '@vercel/analytics/react';
 
 const Page = () => {
   return (
@@ -18,6 +19,7 @@ const Page = () => {
         <Contact />
         <Footer />
       </main>
+      <Analytics />
     </div>
   );
 }
