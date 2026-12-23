@@ -15,6 +15,20 @@ const PROJECTS_DATA: ProjectItem[] = [
     liveUrl: "https://the-shivam-maurya.vercel.app",
     tag: "Next JS • Motion",
   },
+  {
+    id: "iwish",
+    title: "iWish",
+    image: "/projects/iwish.png",
+    liveUrl: "https://iwish-one.vercel.app",
+    tag: "Next JS • HTML5 Canvas",
+  },
+  {
+    id: "lok",
+    title: "LOK",
+    image: "/projects/lok.png",
+    liveUrl: "https://the-lok.vercel.app",
+    tag: "Next JS • Tailwind CSS",
+  },
   // Future mein naya project add karne ke liye bas yahan ek object paste karein
 ];
 

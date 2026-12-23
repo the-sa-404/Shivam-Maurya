@@ -16,6 +16,8 @@ const navItems = [
   { name: "Services", href: "#services" },
 ];
 
+const LOK_URL = "https://the-lok.vercel.app";
+
 export default function Navbar() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -31,6 +33,21 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center px-4 pt-4 pointer-events-none">
+      {/* Click-outside Backdrop (Mobile only) */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-0 pointer-events-auto md:hidden bg-black/20 backdrop-blur-[2px]"
+          />
+        )}
+      </AnimatePresence>
+
       {/* Main Floating Pill Bar */}
       <motion.nav
         initial={false}
@@ -45,7 +62,7 @@ export default function Navbar() {
           damping: 28,
           mass: 0.8,
         }}
-        className={`pointer-events-auto flex items-center justify-between px-5 py-3 transition-colors duration-300 ${
+        className={`relative z-10 pointer-events-auto flex items-center justify-between px-5 py-3 transition-colors duration-300 ${
           isScrolled || isOpen
             ? "bg-neutral-900/85 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
             : "bg-transparent border border-transparent"
@@ -60,22 +77,43 @@ export default function Navbar() {
           SHIVAM MAURYA
         </Link>
 
-        {/* Desktop Links (Which are hide on Mobile screen) */}
-        <ul className="hidden md:flex items-center gap-6">
-          {navItems.map((item) => (
-            <li
-                key={item.name}>
-              <Link
-                href={item.href}
-                className="text-sm text-neutral-400 hover:text-white transition-colors"
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-6">
+          <ul className="flex items-center gap-6">
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.href}
+                  className="text-sm text-neutral-400 hover:text-white transition-colors"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-        {/* Right Side Actions button */}
+          {/* Subtle Vertical Divider */}
+          <span className="h-4 w-px bg-white/10" aria-hidden="true" />
+
+          {/* Distinct LOK Pill Link */}
+          <a
+            href={LOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs font-medium tracking-wide text-white transition-all hover:border-white/30 hover:bg-white/10"
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+            </span>
+            <span>LOK</span>
+            <span className="text-[10px] text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white">
+              ↗
+            </span>
+          </a>
+        </div>
+
+        {/* Right Side Actions */}
         <div className="flex items-center gap-2.5">
           <Link
             href="#contact"
@@ -85,7 +123,7 @@ export default function Navbar() {
             Let's Talk
           </Link>
 
-          {/* Mobile Three-Dot Menu Trigger Button (That are only visible on Mobile) */}
+          {/* Mobile Three-Dot Menu Trigger Button */}
           <button
             type="button"
             aria-label="Toggle Menu"
@@ -94,13 +132,24 @@ export default function Navbar() {
             className="md:hidden flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
           >
             {isOpen ? (
-              /* Close Icon (X) */
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
             ) : (
-              /* Three Dots Icon */
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
                 <circle cx="5" cy="12" r="2" />
                 <circle cx="12" cy="12" r="2" />
                 <circle cx="19" cy="12" r="2" />
@@ -110,7 +159,7 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
-      {/* Mobile Dropdown Menu (Using AnimatePresence to achive smooth entry & exit) */}
+      {/* Mobile Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -119,7 +168,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -10, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 300, damping: 26 }}
             style={{ width: isScrolled ? "min(92%, 640px)" : "100%" }}
-            className="pointer-events-auto md:hidden overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/95 p-3 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
+            className="relative z-10 pointer-events-auto md:hidden overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/95 p-3 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)]"
           >
             <ul className="flex flex-col gap-1">
               {navItems.map((item, idx) => (
@@ -140,6 +189,33 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
+
+            {/* Highlighted LOK Card inside Mobile Menu */}
+            <div className="mt-2 border-t border-white/10 pt-2">
+              <a
+                href={LOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-between rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white transition-colors hover:bg-white/10"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="font-mono text-xs font-semibold tracking-wider">
+                      LOK
+                    </span>
+                    <span className="text-[11px] text-neutral-400">
+                      Architecture & Pre-launch Audits
+                    </span>
+                  </div>
+                </div>
+                <span className="text-xs text-neutral-300">↗</span>
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

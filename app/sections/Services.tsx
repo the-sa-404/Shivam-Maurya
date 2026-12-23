@@ -106,6 +106,48 @@ export default function Services() {
           <ServiceCard key={service.id} service={service} index={idx} />
         ))}
       </div>
+
+      {/* Featured Service Banner: LOK */}
+      <div className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 transition-colors hover:border-neutral-700 md:flex-row md:items-center md:p-8">
+        <div className="max-w-2xl">
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="inline-flex items-center rounded-full border border-neutral-700 bg-neutral-800/80 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-neutral-300">
+              Featured Service
+            </span>
+            <span className="font-mono text-xs text-neutral-500">
+              @lok.labs
+            </span>
+          </div>
+
+          <h3 className="font-sans text-2xl font-semibold tracking-tight text-white">
+            LOK
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-400 md:text-base">
+            Planning, system architecture, and pre-launch stress testing before you write a line of code—built for startups and independent builders.
+          </p>
+        </div>
+
+        <a
+          href="https://the-lok.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-neutral-950 transition-opacity hover:opacity-90"
+        >
+          Visit LOK
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4"
+          >
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+      </div>
     </section>
   );
 }
